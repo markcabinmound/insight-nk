@@ -49,10 +49,10 @@ img{display:block;width:100%;height:auto}
 .icon{width:1.28em;height:1.28em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .wrap{width:min(var(--width),100% - var(--gap)*2);margin:auto}
 main>section{padding:clamp(52px,6vw,92px) 0}
-h1,h2,h3,.logo b,.score__num,.school__phone,.next strong{font:850 clamp(34px,3.8vw,52px)/1.08 var(--head);letter-spacing:-.037em;text-wrap:balance}
+h1,h2,h3,.logo b,.score__num,.school__phone{font:850 clamp(34px,3.8vw,52px)/1.08 var(--head);letter-spacing:-.037em;text-wrap:balance}
 h3{font-size:24px}
 .sub{margin-top:16px;max-width:680px;color:var(--ink-2)}
-.btn,.rbtn,.place,.nav a,.logo,.rating,.ccard h2,.next h2{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+.btn,.rbtn,.place,.nav a,.logo,.rating,.ccard h2{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
 .btn,.rbtn{justify-content:center;text-align:center;padding:0 23px;min-height:46px;font:600 16px/1.25 var(--body);border-radius:100px;background:var(--blue);color:white;border:1px solid transparent}
 .btn--big{min-height:56px;padding:12px 28px;font-size:17px}
 .btn--line,.btn--white,.rbtn{background:white;border-color:#bfcee7;color:var(--ink)}
@@ -60,7 +60,7 @@ h3{font-size:24px}
 .rbtn--sm{min-height:36px;width:36px;font-size:16px}
 .linkbtn{font-weight:500}
 .top{position:sticky;top:0;z-index:5;background:white;border-bottom:1px solid #edf1f8}
-.top__in,.nav,.foot__in,.kid,.task,.agree,.switch,.cab__top{display:flex;align-items:center}
+.top__in,.nav,.foot__in,.kid,.task,.agree{display:flex;align-items:center}
 .top__in{height:82px;justify-content:space-between;gap:24px}
 .logo,.nav a,.place,.rating{color:inherit}
 .logo__mark{width:45px;height:45px}
@@ -84,9 +84,9 @@ h3{font-size:24px}
 .rating span{color:#f4a617;font-size:19px;letter-spacing:1px}
 .steps,.school,.quiz__bar,.contacts,.story,.cab,.foot{background:var(--mist)}
 .stair{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:34px 0 16px}
-.stair button,.switch button{border-radius:16px;padding:14px 4px;background:white}
+.stair button{border-radius:16px;padding:14px 4px;background:white}
 .stair span,.stepcard__nums span{display:block;font-size:14px;opacity:.85}
-.stair [aria-selected=true],.switch [aria-pressed=true]{color:white;background:var(--blue)}
+.stair [aria-selected=true]{color:white;background:var(--blue)}
 .stepcard,.contacts,.story,.school__call{padding:clamp(24px,3.5vw,48px);border-radius:28px}
 .stepcard,.school__call{background:white}
 .stepcard{grid-template-columns:1fr auto}
@@ -100,7 +100,7 @@ h3{font-size:24px}
 .tags{list-style:none;padding:0;margin-top:28px}
 .method__photo img,.gallery img{border-radius:24px;object-fit:cover}
 .method__photo img{aspect-ratio:4/5}
-.parents,.next{background:var(--ink);color:white}
+.parents{background:var(--ink);color:white}
 .parents .sub{color:#dbe8ff}
 .testband{background:#ffedc5}
 .testband__in{display:flex;align-items:center;justify-content:space-between;gap:24px}
@@ -171,22 +171,11 @@ body:has(dialog[open]){overflow:hidden}
 .quiz__body{overscroll-behavior:contain}
 
 /* Кабинет */
-.cab{min-height:100dvh;padding:20px 0 calc(32px + env(safe-area-inset-bottom));font-size:16px}
-.cab__top,.cab__wrap{width:min(650px,100% - 32px);margin:auto}
-.cab__top{justify-content:space-between;font-size:14px;gap:12px}
-.cab__flag{font-size:13px;color:var(--ink-2)}
-.cab h1{font-size:clamp(28px,6.8vw,42px);margin:28px 0 20px}
 .cab h2{font-size:21px;letter-spacing:-.02em}
 .kid{gap:14px}
 .kid__ava{margin:0;width:52px;height:52px}
 .kid p,.ccard__sub{color:var(--ink-2)}
-.switch{background:#dfe9fb;border-radius:16px;padding:4px;margin:22px 0 16px}
-.switch button{flex:1;background:none;font-weight:500;padding:10px;border-radius:13px}
-.switch [aria-pressed=true]{background:white;color:var(--blue)}
-.ccard,.next{background:white;border-radius:21px;padding:24px;margin-top:14px}
-.next{background:var(--blue)}
-.next h2{font:500 16px var(--body);letter-spacing:0}
-.next strong{display:block;font-size:32px;margin:10px 0 6px}
+.ccard{background:white;border-radius:21px;padding:24px;margin-top:14px}
 .ccard h2{margin-bottom:12px}
 .ccard .icon{color:var(--blue)}
 .task{padding:10px 0;align-items:flex-start}
@@ -201,7 +190,6 @@ body:has(dialog[open]){overflow:hidden}
 .meter__track i{display:block;height:100%;background:var(--blue);border-radius:5px}
 .meter__track u{position:absolute;background:var(--ink);width:3px;top:-3px;bottom:-3px}
 .meter__note{margin:0}
-.cab__end{text-align:center;margin-top:24px}
 
 @media(hover:hover){
   .btn:hover,.rbtn:hover{background:var(--ink);color:white}
@@ -253,7 +241,7 @@ body:has(dialog[open]){overflow:hidden}
   .testband__in,.foot__in{flex-direction:column;align-items:start;gap:22px}
   .tags{gap:6px}
   .tags li{padding:8px 12px;font-size:15px}
-  .contacts,.ccard,.next,.quiz__body{padding:20px}
+  .contacts,.ccard,.quiz__body{padding:20px}
   .quiz__bar{padding:12px 16px}
   .seg span{font-size:14px}
 }
@@ -261,7 +249,6 @@ body:has(dialog[open]){overflow:hidden}
   :root{--gap:14px}
   .top__in{gap:4px}
   .top__cta,.hero__btns .btn{padding-inline:10px;font-size:14px}
-  .cab__flag{font-size:11px}
   .stair button{font-size:13px}
   .stepcard{padding:18px}
 }
@@ -337,3 +324,88 @@ details p{padding:0 28px 18px 0;color:var(--ink-2)}
   @media(hover:hover){.gallery button:hover img{transform:scale(1.04)}}
 }
 @keyframes appear{from{opacity:.45;transform:translateY(4px)}}
+
+/* Мобильный кабинет */
+.cab{min-height:100dvh;background:#e6edf9;font-size:16px;--panel:560px;--edge:clamp(16px,4.6vw,24px)}
+.app-shell{width:min(100%,var(--panel));margin:auto;min-height:100dvh;background:#f3f6fd;padding:env(safe-area-inset-top) var(--edge) calc(104px + env(safe-area-inset-bottom))}
+.app-head,.app-head a,.tabs,.student,.ticket span,.word-nav,.app-row,.student-data div,.info-line{display:flex;align-items:center;gap:8px}
+.cab a{text-decoration:none;color:inherit}
+.app-head{height:72px}
+.app-head a{font:900 24px var(--head);letter-spacing:-.05em}
+.app-head .logo__mark{width:30px;height:30px}
+.app-head span{font-size:12px;padding:2px 9px;border-radius:20px;background:#dfe9ff;color:#3158a7}
+#notifications{margin-left:auto;background:white;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative}
+#notifications.unread:after{content:'';position:absolute;right:10px;top:10px;background:#ef7331;width:8px;height:8px;border-radius:50%;border:1px solid white}
+.cab main>section{padding:0}
+.cab h1{font-size:clamp(28px,7vw,34px);margin:14px 0 22px;outline:none}
+.cab h2{font-size:20px}
+.cab .ccard,.shortcuts a{box-shadow:0 3px 14px #14306706;border:1px solid #e8eef9;background:white;border-radius:22px}
+.cab .ccard{padding:20px}
+.student{margin:12px 0 22px;gap:14px}
+.student h1{margin:0 0 3px;font-size:26px}
+.student .icon{margin-left:auto;color:var(--ink-2)}
+.student p,.cab small,.student-data dt,.ccard p{font-size:15px;color:var(--ink-2)}
+.cab .ticket{display:block;color:white;background:linear-gradient(115deg,#214cc4,#376de7);padding:20px 21px 16px;border-radius:24px;position:relative;isolation:isolate;overflow:hidden;box-shadow:0 8px 18px #204fb51c}
+.ticket span{font-size:14px}
+.ticket strong{display:block;margin:18px 0 2px;font-size:16px;font-weight:500}
+.ticket b{font:850 clamp(28px,8vw,36px)/1.15 var(--head);letter-spacing:-.04em}
+.flight{position:absolute;right:1%;width:32%;top:18%;z-index:-1}
+.ticket-place{border-top:1px dashed #ffffff70;margin-top:18px;padding-top:14px}
+.ticket-place .icon:last-child{margin-left:auto}
+.shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.shortcuts a{padding:17px}
+.shortcuts .icon{height:28px;width:28px;color:var(--blue)}
+.shortcuts h2{margin:6px 0 4px;font-size:19px}
+.shortcuts p{font-size:14px;color:var(--ink-2)}
+.mini-track{height:6px;border-radius:8px;background:#e8effb;margin-top:13px;overflow:hidden}
+.mini-track i{display:block;background:var(--blue);height:100%;transition:width .25s}
+.shortcuts a+a i{background:#ffbb40}
+.cab small{display:block;margin-top:10px;font-size:13px}
+.tabs{position:fixed;z-index:4;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,var(--panel));padding:8px 4px calc(7px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 24px #172e590a;border-top:1px solid #e0e9fa;gap:0}
+.tabs a{flex:1;min-width:0;display:grid;justify-items:center;gap:3px;color:#516482;font-size:clamp(10px,2.95vw,13px);font-weight:500;padding:3px 0}
+.tabs .icon{width:46px;height:32px;padding:4px 11px;border-radius:18px}
+.tabs [aria-current]{color:var(--blue)}
+.tabs [aria-current] .icon{background:#e5eeff;stroke-width:2.1}
+.cab :is(a,button):active{opacity:.74}
+.cab :is(button,input,a){scroll-margin-bottom:110px;touch-action:manipulation}
+#inbox{margin:auto;padding:22px;width:min(92vw,440px);border:0;border-radius:24px;color:var(--ink)}
+#inbox::backdrop{background:#0d234781}
+#inbox-close{float:right}
+#inbox h2{line-height:36px;margin-bottom:16px}
+.cab .app-row,.student-data div{justify-content:space-between;border-top:1px solid var(--line);margin-top:14px;padding-top:14px;width:100%;text-align:left}
+.cab .app-row{color:var(--blue);font-size:15px}
+.student-data div{font-size:15px;flex-wrap:wrap}
+.student-data dd{font-weight:500}
+#reset-status:not(:empty){margin-top:12px}
+#days,.weekdays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:3px}
+.weekdays,.legend{font-size:13px;color:var(--ink-2);margin:10px 0}
+#days button{position:relative;height:42px;border-radius:14px;font-size:15px}
+#days button:first-child{grid-column:2}
+#days .has-lesson{color:var(--blue);font-weight:600}
+#days .has-lesson:after,.legend:before{content:'';width:5px;height:5px;border-radius:50%;background:var(--blue)}
+#days .has-lesson:after{position:absolute;bottom:4px;left:calc(50% - 2.5px);background:currentColor}
+.legend:before{display:inline-block;margin:0 8px 3px 0}
+.calendar .legend{font-size:13px;margin:12px 0 0}
+#days [aria-pressed=true]{color:white;background:var(--blue)}
+#next-date,.info-line{margin-top:12px}
+#next-date{padding:6px 0}
+.task-books{float:right;width:26%;margin-top:-6px}
+#homework .task{clear:both;border-top:1px solid var(--line);padding:15px 0;font-weight:500}
+#homework .task:last-child{padding-bottom:0}
+#homework small{margin-top:3px;font-weight:400;font-size:14px}
+#done{margin-bottom:20px}
+#flash{background:#fff1cf;border-radius:16px;width:100%;min-height:128px}
+#flash b{font:850 32px var(--head)}
+.word-nav{justify-content:space-between;margin-top:14px;font-size:14px}
+@media(max-width:365px){
+  .cab{--edge:12px}
+  .cab .ccard,.cab .ticket,.shortcuts a{padding:15px}
+  .shortcuts{gap:8px}
+  .shortcuts p,.ticket span{font-size:13px}
+  .flight{width:26%;top:25%}
+  .tabs a{font-size:9.5px}
+  .student h1{font-size:23px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .cab [data-screen]{animation:appear .18s ease-out}
+}

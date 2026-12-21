@@ -333,15 +333,141 @@
     off.concat(on).forEach(function (p) { svg.appendChild(p); });
   }
 
+  // Кабинет показывает один учебный месяц на примере вымышленной ученицы.
+  var siteTitle = document.title;
+  function showScreen(hash) {
+    var tabs = document.querySelectorAll('.tabs a');
+    var active = Array.from(tabs).find(function (a) { return a.hash === '#' + hash; });
+    if (!active) return false;
+    var screen = hash.split('/')[1] || 'home';
+    if ($('inbox').open) $('inbox').close();
+    tabs.forEach(function (a) {
+      if (a === active) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('[data-screen]').forEach(function (page) {
+      page.hidden = page.dataset.screen !== screen;
+    });
+    document.title = active.textContent.trim() + ' · Кабинет родителя InSight';
+    return true;
+  }
+
+  function setupCabinet() {
+    var storageKey = 'insight.demo.dec26';
+    var tasks = Array.from($('homework').querySelectorAll('input'));
+    var demo = {};
+    try { demo = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch (e) {}
+    function save() {
+      try { localStorage.setItem(storageKey, JSON.stringify(demo)); } catch (e) {}
+    }
+    function renderDemo() {
+      var count = 0;
+      tasks.forEach(function (input, i) {
+        input.checked = !!(demo.checks && demo.checks[i]);
+        if (input.checked) count++;
+      });
+      var left = tasks.length - count;
+      $('remaining').textContent = ['Всё готово', 'Ещё 1 задание', 'Ещё 2 задания', 'Ещё 3 задания'][left];
+      $('task-fill').style.width = (count / tasks.length * 100) + '%';
+      $('done').textContent = left ? 'Выполнено ' + count + ' из ' + tasks.length : 'Все задания выполнены!';
+      $('notifications').classList.toggle('unread', !demo.read);
+      $('notifications').setAttribute('aria-label', demo.read ? 'Уведомления' : 'Новые уведомления');
+    }
+    $('homework').addEventListener('change', function () {
+      demo.checks = tasks.map(function (input) { return input.checked; });
+      $('reset-status').textContent = '';
+      save();
+      renderDemo();
+    });
+    renderDemo();
+    $('notifications').onclick = function () {
+      demo.read = true;
+      save();
+      renderDemo();
+      $('inbox').showModal();
+    };
+    $('inbox-close').onclick = function () { $('inbox').close(); };
+    $('inbox').onclick = function (e) {
+      if (e.target.closest('a')) $('inbox').close();
+    };
+    // В декабре 2026 года первый день месяца — вторник.
+    var topics = {1:'Моя семья',3:'Мой дом',8:'В школе',10:'Домашние животные',
+      15:'В зоопарке',17:'Читаем рассказ о животных',22:'Животные · Has it got…?',
+      24:'Описываем животных',29:'Зимние каникулы'};
+    var dates = Object.keys(topics).map(Number);
+    var selected;
+    function pickDay(day) {
+      selected = day;
+      Array.from($('days').children).forEach(function (b, i) {
+        b.setAttribute('aria-pressed', String(day === i + 1));
+      });
+      var weekday = ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'][day % 7];
+      $('lesson-day').textContent = weekday + ', ' + day + ' декабря';
+      $('lesson-info').hidden = !topics[day];
+      $('free-day').hidden = !!topics[day];
+      $('topic').textContent = topics[day] || '';
+      $('next-date').textContent = day < 29 ? 'Следующее занятие' : 'К уроку 22 декабря';
+    }
+    for (var day = 1; day <= 31; day++) {
+      var button = el('button', topics[day] ? 'has-lesson' : '', day);
+      button.setAttribute('aria-label', day + ' декабря' + (topics[day] ? ', занятие' : ''));
+      $('days').appendChild(button);
+    }
+    $('days').onclick = function (e) {
+      if (e.target.matches('button')) pickDay(Number(e.target.textContent));
+    };
+    $('next-date').onclick = function () {
+      pickDay(dates.find(function (n) { return n > selected; }) || 22);
+    };
+    document.querySelectorAll('.ticket, #inbox a[href="#kabinet/schedule"]').forEach(function (a) {
+      a.onclick = function () { pickDay(22); };
+    });
+    pickDay(22);
+
+    var words = [['tiger','тигр'],['lion','лев'],['elephant','слон'],['giraffe','жираф'],['monkey','обезьяна']];
+    var word = 0, flipped = false;
+    function showWord(delta) {
+      word = (word + delta + words.length) % words.length;
+      flipped = delta === 0 ? !flipped : false;
+      var term = el('b', '', words[word][flipped ? 1 : 0]);
+      term.lang = flipped ? 'ru' : 'en';
+      $('flash').replaceChildren(term, el('small', '', flipped ? 'Показать слово' : 'Показать перевод'));
+      $('word-number').textContent = (word + 1) + ' из ' + words.length;
+    }
+    $('flash').onclick = function () { showWord(0); };
+    $('word-prev').onclick = function () { showWord(-1); };
+    $('word-next').onclick = function () { showWord(1); };
+    showWord(words.length);
+    $('reset-demo').onclick = function () {
+      demo = {};
+      save();
+      renderDemo();
+      pickDay(22);
+      word = 0;
+      showWord(words.length);
+      $('reset-status').textContent = 'Демо вернулось к началу.';
+    };
+    document.querySelectorAll('.tabs a').forEach(function (a) {
+      a.addEventListener('click', function () { if (location.hash === a.hash) window.scrollTo(0, 0); });
+    });
+  }
+
   // ---------- Переходы ----------
   function route() {
     var h = location.hash.slice(1);
     if (h !== 'test' && $('quiz').open) closeQuiz();
-    var cab = h === 'kabinet';
+    var cab = showScreen(h);
+    if (!cab) document.title = siteTitle;
     var was = !$('cab').hidden;
     $('cab').hidden = !cab;
     $('site').hidden = cab;
-    if (cab) { window.scrollTo(0, 0); return; }
+    if (cab) {
+      window.scrollTo(0, 0);
+      var heading = $('cab').querySelector('[data-screen]:not([hidden]) h1');
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+      return;
+    }
     if (h === 'test') { openQuiz(); return; }
     if (was) { var t = h && $(h); if (t) t.scrollIntoView(); else window.scrollTo(0, 0); }
   }
@@ -364,15 +490,7 @@
         toggle.focus();
       }
     });
-    var sections = document.querySelectorAll('.switch button');
-    sections.forEach(function (button) {
-      button.addEventListener('click', function () {
-        sections.forEach(function (item) {
-          item.setAttribute('aria-pressed', String(item === button));
-          $(item.getAttribute('aria-controls')).hidden = item !== button;
-        });
-      });
-    });
+    setupCabinet();
     renderStair();
     fillWho();
     drawBoard();
@@ -407,12 +525,6 @@
       else state.quiz = { track: null, i: 0, ans: [] };
       drawQuiz();
     });
-    function updateTasks() {
-      var count = document.querySelectorAll('.task input:checked').length;
-      $('done').textContent = count === 2 ? 'Оба задания выполнены' : 'Выполнено ' + count + ' из 2';
-    }
-    $('lessons').addEventListener('change', updateTasks);
-    updateTasks();
     $('quiz-close').addEventListener('click', closeQuiz);
     $('quiz').addEventListener('close', closeQuiz);
     $('quiz').addEventListener('click', function (e) { if (e.target === $('quiz')) closeQuiz(); });

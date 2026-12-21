@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="Демо-сайт студии развития InSight в Нижнекамске: английский для детей, подростков и взрослых и школьные предметы. На странице можно выбрать ступень обучения по возрасту, пройти короткий тест уровня английского, посмотреть пример кабинета родителя и оставить заявку. Яркий лендинг в цветах пазла: розовый, голубой, жёлтый, фиолетовый.">
 <meta name="description" content="Студия развития InSight в ТЦ «Рамус Молл»: английский по кембриджским учебникам с 6 лет, подготовка к ВПР, ОГЭ и ЕГЭ. Подберите ступень по возрасту и запишитесь.">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -25,6 +25,13 @@
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
     <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
     <symbol id="book" viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1ZM12 6v15"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4m8-4v4M8 14h1m4 0h3m-8 3h1"/></symbol>
+    <symbol id="checklist" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="3"/><rect x="9" y="2" width="6" height="4" rx="1" fill="white"/><path d="m8 13 3 3 5-6"/></symbol>
+    <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="7"/><path d="m7 14-1 8 6-3 6 3-1-8M9 9l2 2 4-4"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7m5 10q2 3 4 0"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path fill="#ffcc58" stroke="#eba12e" d="M12 2l3.2 6.4 7 1-5.1 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5.1-5 7-1Z"/></symbol>
   </defs>
 </svg>
 
@@ -300,40 +307,74 @@
 
 <!-- ========== КАБИНЕТ РОДИТЕЛЯ (пример) ========== -->
 <div id="cab" class="cab" hidden>
-  <header class="cab__top">
-    <a class="linkbtn" href="#top">← На сайт</a>
-    <span class="cab__flag">Демо · Данные вымышлены</span>
-  </header>
-  <div class="cab__wrap">
-    <h1>Кабинет родителя</h1>
-    <div class="kid">
-      <div class="kid__ava" aria-hidden="true">А</div>
-      <div><h2>Алина, 2 класс</h2><p>Ступень 2 · Kid’s Box 2</p></div>
-    </div>
-    <div class="switch" role="group" aria-label="Разделы кабинета">
-      <button aria-pressed="true" aria-controls="lessons">Занятия</button>
-      <button aria-pressed="false" aria-controls="progress">Успехи</button>
-    </div>
-    <div id="lessons">
-      <section class="next">
-        <h2><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>Ближайшее занятие</h2>
-        <strong>Вторник, 17:00</strong>
-        <p>ТЦ «Рамус Молл» · 5 этаж · B27</p>
+  <div class="app-shell">
+    <header class="app-head">
+      <a href="#top" aria-label="Вернуться на сайт InSight"><svg class="logo__mark" aria-hidden="true"><use href="#logoMark"/></svg>InSight</a>
+      <span>Демо</span>
+      <button id="notifications" aria-label="Уведомления"><svg class="icon" aria-hidden="true"><use href="#bell"/></svg></button>
+    </header>
+    <main>
+      <section data-screen="home">
+        <a class="kid student" href="#kabinet/profile">
+          <div class="kid__ava">А</div>
+          <div><h1>Алина, 2 класс</h1><p>Английский · Kid’s Box 2</p></div><svg class="icon" aria-hidden="true"><use href="#chev"/></svg>
+        </a>
+        <a class="ticket" href="#kabinet/schedule">
+          <span><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg> Ближайшее занятие</span>
+          <strong>Вторник, 22 декабря</strong>
+          <b>17:00 – 18:00</b>
+          <svg class="flight" viewBox="0 0 160 112" aria-hidden="true">
+            <path d="M2 96Q52 64 58 89C60 113 12 88 93 48" fill="none" stroke="#bfdbff" stroke-width="2" stroke-dasharray="4 5"/>
+            <path fill="#fff" d="M68 35 149 6 111 78 98 50Z"/>
+            <path fill="#b5d7ff" d="M98 50 149 6 91 47 89 68Z"/>
+            <path fill="#81b5ff" d="m89 68 9-18 6 11Z"/>
+            <path fill="#ffce65" d="m58 16 3 7 7 3-7 2-3 7-2-7-7-2 7-3ZM132 78l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+          </svg>
+          <span class="ticket-place"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> Рамус Молл · 5 этаж · B27 <svg class="icon" aria-hidden="true"><use href="#chev"/></svg></span>
+        </a>
+        <div class="shortcuts">
+          <a href="#kabinet/tasks"><svg class="icon" aria-hidden="true"><use href="#checklist"/></svg><h2>Задания</h2><p id="remaining"></p><div class="mini-track"><i id="task-fill"></i></div></a>
+          <a href="#kabinet/progress"><svg class="icon" aria-hidden="true"><use href="#star"/></svg><h2>Наклейки</h2><p>14 из 20 собрано</p><div class="mini-track"><i style="width:70%"></i></div></a>
+        </div>
+        <article class="ccard teacher-note">
+          <h2>От преподавателя</h2>
+          <p>Алина первой отвечает на вопросы про животных! На письме пока путает b и d. Дома достаточно пяти минут с прописью.</p>
+          <small>Роза Рашидовна · 16 декабря</small>
+        </article>
       </section>
-      <section class="ccard">
-        <h2><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Домашнее задание</h2>
-        <p id="done" aria-live="polite"></p>
-        <label class="task"><input type="checkbox">Activity Book, стр. 34, упражнения 1 и 2</label>
-        <label class="task"><input type="checkbox">Послушать запись песни из урока</label>
+      <section data-screen="schedule" hidden>
+        <h1>Расписание</h1>
+        <div class="ccard calendar">
+          <h2>Декабрь 2026</h2>
+          <div class="weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+          <div id="days" aria-label="Выберите день"></div>
+          <p class="legend">Дни занятий</p>
+        </div>
+        <article class="ccard" aria-live="polite">
+          <h2 id="lesson-day"></h2>
+          <div id="lesson-info"><p id="topic"></p><p class="info-line"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg> 17:00 – 18:00</p><p class="info-line"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> Рамус Молл · 5 этаж · B27</p></div>
+          <p id="free-day" hidden>В этот день занятий нет.</p>
+          <button class="linkbtn" id="next-date">Следующее занятие</button>
+        </article>
       </section>
-      <section class="ccard ccard--note">
-      <h2>От преподавателя</h2>
-      <p>«На этой неделе читали рассказ про зоопарк и учились спрашивать: “Has it got…?” Алина отвечает первой, а вот в письме путает b и d. Дома достаточно пяти минут с прописью из тетради.»</p>
-      <p class="ccard__hint">Преподаватель, 16 декабря</p>
-    </section>
-      <section class="ccard"><h2>Абонемент</h2><p>Оплачен до 31 декабря. Напомним за три дня до конца.</p></section>
-    </div>
-    <div id="progress" hidden>
+      <section data-screen="tasks" hidden>
+        <h1>Домашние задания</h1>
+        <article class="ccard" id="homework">
+          <img src="img/books.webp" alt="" class="task-books" width="660" height="440">
+          <h2>К 22 декабря</h2>
+          <p id="done" aria-live="polite"></p>
+          <label class="task"><input type="checkbox"><span>Activity Book<small>Страница 34, упражнения 1 и 2</small></span></label>
+          <label class="task"><input type="checkbox"><span>Пропись<small>Потренировать буквы b и d, 5 минут</small></span></label>
+          <label class="task"><input type="checkbox"><span>Слова по теме «Зоопарк»<small>Повторить 5 слов по карточкам ниже</small></span></label>
+        </article>
+        <section class="ccard words">
+          <h2>Повторяем слова</h2>
+          <button id="flash" aria-live="polite"></button>
+          <div class="word-nav"><button id="word-prev" class="rbtn" aria-label="Предыдущее слово">←</button><span id="word-number"></span><button id="word-next" class="rbtn" aria-label="Следующее слово">→</button></div>
+        </section>
+      </section>
+      <section data-screen="progress" hidden>
+        <h1>Успехи</h1>
     <section class="ccard">
       <h2>Наклейки достижений</h2>
       <p class="ccard__sub"><b id="st-count">14</b> из 20 собрано. Осталось 6 наклеек.</p>
@@ -358,11 +399,50 @@
       </div>
     </section>
 
-    </div>
-    <p class="cab__end"><a class="btn btn--line" href="#top">Вернуться на сайт</a></p>
+
+      </section>
+      <section data-screen="profile" hidden>
+        <h1>Профиль</h1>
+        <div class="ccard">
+          <div class="kid"><div class="kid__ava">А</div><div><h2>Алина, 2 класс</h2><p>Английский · Kid’s Box 2</p></div></div>
+          <dl class="student-data">
+            <div><dt>Преподаватель</dt><dd>Роза Рашидовна</dd></div>
+            <div><dt>Группа</dt><dd>Вт и чт, 17:00</dd></div>
+            <div><dt>Абонемент</dt><dd>До 31 декабря</dd></div>
+          </dl>
+        </div>
+        <div class="ccard">
+          <h2>Студия InSight</h2>
+          <p>Нижнекамск, ул. Сююмбике, 7<br>ТЦ «Рамус Молл», 5 этаж, B27</p>
+          <a class="app-row" href="#kontakty">Контакты студии <svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a>
+          <a class="app-row" href="#top">Вернуться на сайт <svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a>
+        </div>
+        <div class="ccard">
+          <h2>Демо-режим</h2>
+          <p>Пример на 21 декабря 2026 года. Данные ученицы вымышлены. Отметки о заданиях видны только в этом браузере.</p>
+          <button class="app-row" id="reset-demo">Сбросить демо <svg class="icon" aria-hidden="true"><use href="#chev"/></svg></button>
+          <p id="reset-status" role="status"></p>
+        </div>
+      </section>
+    </main>
+    <nav class="tabs" aria-label="Кабинет родителя">
+<a href="#kabinet"><svg class="icon" aria-hidden="true"><use href="#home"/></svg><span>Главная</span></a>
+<a href="#kabinet/schedule"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg><span>Расписание</span></a>
+<a href="#kabinet/tasks"><svg class="icon" aria-hidden="true"><use href="#checklist"/></svg><span>Задания</span></a>
+<a href="#kabinet/progress"><svg class="icon" aria-hidden="true"><use href="#award"/></svg><span>Успехи</span></a>
+<a href="#kabinet/profile"><svg class="icon" aria-hidden="true"><use href="#person"/></svg><span>Профиль</span></a>
+
+    </nav>
+    <dialog id="inbox" aria-labelledby="inbox-title">
+      <button class="rbtn rbtn--sm" id="inbox-close" aria-label="Закрыть">✕</button>
+      <h2 id="inbox-title">Уведомления</h2>
+      <a class="app-row" href="#kabinet/schedule">Урок 22 декабря в 17:00 <svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a>
+      <a class="app-row" href="#kabinet/progress">Новая наклейка за чтение <svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a>
+      <a class="app-row" href="#kabinet/profile">Абонемент до 31 декабря <svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a>
+    </dialog>
   </div>
 </div>
 
-<script src="js/app.js?v=2"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>
