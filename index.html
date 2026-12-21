@@ -7,15 +7,12 @@
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="Демо-сайт студии развития InSight в Нижнекамске: английский для детей, подростков и взрослых и школьные предметы. На странице можно выбрать ступень обучения по возрасту, пройти короткий тест уровня английского, посмотреть пример кабинета родителя и оставить заявку. Яркий лендинг в цветах пазла: розовый, голубой, жёлтый, фиолетовый.">
 <meta name="description" content="Студия развития InSight в ТЦ «Рамус Молл»: английский по кембриджским учебникам с 6 лет, подготовка к ВПР, ОГЭ и ЕГЭ. Подберите ступень по возрасту и запишитесь.">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 
 <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
   <defs>
-    <clipPath id="heroPiece" clipPathUnits="objectBoundingBox">
-      <path d="M0.12 0H0.506a0.075 0.075 0 1 0 0.108 0H1V0.88H0.614a0.075 0.075 0 1 1 -0.108 0H0.12V0.494a0.075 0.075 0 1 1 0 -0.108Z"/>
-    </clipPath>
     <symbol id="logoMark" viewBox="0 0 100 100">
       <g fill="none" stroke-width="6" stroke-linejoin="round">
         <path stroke="#2A9DE0" d="M7 7H47V21.96a7 7 0 1 1 0 10.08V47H32.04a7 7 0 1 0 -10.08 0H7Z"/>
@@ -24,9 +21,10 @@
         <path stroke="#F5BE00" d="M53 53H67.96a7 7 0 1 0 10.08 0H93V93H53V78.04a7 7 0 1 1 0 -10.08Z"/>
       </g>
     </symbol>
-    <symbol id="pieceA" viewBox="0 0 120 120"><path d="M20 20H50.64a13 13 0 1 1 18.72 0H100V50.64a13 13 0 1 1 0 18.72V100H69.36a13 13 0 1 0 -18.72 0H20Z"/></symbol>
-    <symbol id="pieceB" viewBox="0 0 120 120"><path d="M20 20H50.64a13 13 0 1 0 18.72 0H100V50.64a13 13 0 1 1 0 18.72V100H20V69.36a13 13 0 1 1 0 -18.72Z"/></symbol>
-    <symbol id="bullet" viewBox="0 0 26 20"><path fill="none" stroke-width="2.6" stroke-linejoin="round" d="M5 3H19V7.696a3.2 3.2 0 1 1 0 4.608V17H5Z"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1ZM12 6v15"/></symbol>
   </defs>
 </svg>
 
@@ -39,13 +37,16 @@
       <svg class="logo__mark" aria-hidden="true"><use href="#logoMark"/></svg>
       <span class="logo__text"><b>InSight</b><small>студия развития</small></span>
     </a>
-    <nav class="nav" aria-label="Разделы сайта">
+    <nav id="menu" class="nav" aria-label="Разделы сайта">
       <a href="#programmy">Программы</a>
       <a href="#test">Тест уровня</a>
       <a href="#obuchenie">Школьные предметы</a>
       <a href="#kontakty">Контакты</a>
+      <a href="#kabinet"><svg class="icon" aria-hidden="true"><use href="#person"/></svg>Кабинет</a>
+      <a class="call" href="tel:+79196313126">Позвонить в студию</a>
     </nav>
-    <a class="btn btn--pink top__cta" href="#zapis">Записаться</a>
+    <a class="btn btn--primary top__cta" href="#zapis">Записаться</a>
+    <button id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Меню"><span></span></button>
   </div>
 </header>
 
@@ -54,31 +55,23 @@
 <section class="hero">
   <div class="wrap hero__in">
     <div class="hero__text">
-      <h1>С нами вы полюбите английский!</h1>
-      <p class="hero__lead">Студия InSight в «Рамус Молле». Учим детей с 6 лет, подростков и взрослых по кембриджским учебникам: в игре, в движении и с разговором на каждом занятии.</p>
+      <a class="place" href="#kontakty"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Нижнекамск, ТЦ «Рамус Молл»</a>
+      <h1>Английский<br>для детей <br>и&nbsp;взрослых</h1>
+      <p class="hero__lead">Учимся говорить с первого занятия. Занимаемся по учебникам Cambridge в студии и онлайн. Детей принимаем с 6 лет.</p>
       <div class="hero__btns">
-        <a class="btn btn--pink btn--big" href="#programmy">Подобрать группу</a>
-        <a class="btn btn--line btn--big" href="#test">Пройти тест уровня</a>
+        <a class="btn btn--primary btn--big" href="#programmy">Подобрать группу</a>
+        <a class="btn btn--line btn--big" href="#test">Пройти тест</a>
       </div>
-      <dl class="hero__facts">
-        <div><dt>Где</dt><dd>ул. Сююмбике, 7, 5 этаж, кабинет B27</dd></div>
-        <div><dt>Когда</dt><dd>ежедневно с 8:00 до 20:00, по записи</dd></div>
-        <div><dt>Отзывы</dt><dd><a href="https://2gis.ru/nizhnekamsk/firm/70000001080111278/tab/reviews" rel="noopener">5,0 в 2ГИС, 36 оценок</a></dd></div>
-      </dl>
+      <a class="rating" href="https://2gis.ru/nizhnekamsk/firm/70000001080111278/tab/reviews"><span aria-hidden="true">★★★★★</span> 5,0 в 2ГИС · 36 оценок</a>
     </div>
-    <div class="hero__art" aria-hidden="true">
-      <svg class="hero__deco hero__deco--y"><use href="#pieceA"/></svg>
-      <svg class="hero__deco hero__deco--b"><use href="#pieceB"/></svg>
-      <img class="hero__photo" src="img/mural.webp" alt="" width="940" height="1257">
-    </div>
+    <img class="hero__art" src="img/hello.webp" alt="Рыжий кот с книгой приветствует вас по-английски" width="1254" height="1254" fetchpriority="high">
   </div>
 </section>
 
 <section class="steps" id="programmy">
   <div class="wrap">
-    <h2>Выберите возраст, покажем ступень</h2>
-    <p class="sub">Программа идёт по ступеням: каждая продолжает предыдущую, как детали одного пазла. Если ребёнок уже учил английский, точнее подскажет <a href="#test">тест уровня</a>.</p>
-
+    <h2>Программы английского</h2>
+    <p class="sub">Выберите возраст или класс. Уже занимались? Пройдите <a href="#test">тест&nbsp;уровня</a>.</p>
     <div class="stair" role="tablist" aria-label="Ступени обучения" id="stair"></div>
 
     <article class="stepcard" id="stepcard" role="tabpanel" aria-live="polite"></article>
@@ -91,14 +84,16 @@
   <div class="wrap method__in">
     <div class="method__text">
       <h2>Как проходит занятие</h2>
-      <ul class="plist">
-        <li><svg aria-hidden="true"><use href="#bullet"/></svg><span><b>Учебники Cambridge.</b> Занимаемся по курсу Kid’s Box: истории, персонажи, песни и игры, чтобы на уроке был занят каждый.</span></li>
-        <li><svg aria-hidden="true"><use href="#bullet"/></svg><span><b>Всё сразу, а не по очереди.</b> Аудирование, новые слова и грамматика есть в каждом занятии.</span></li>
-        <li><svg aria-hidden="true"><use href="#bullet"/></svg><span><b>Много разговора.</b> Готовые фразы и конструкции, которыми ребёнок начинает пользоваться сам.</span></li>
-        <li><svg aria-hidden="true"><use href="#bullet"/></svg><span><b>Чтение по Oxford Phonics.</b> Сначала звуки, потом слоги и слова. Так читать по-английски получается без зубрёжки.</span></li>
-        <li><svg aria-hidden="true"><use href="#bullet"/></svg><span><b>Слова через движение.</b> Метод TPR: жесты, команды, пантомима и игры. Подходит и тем, кто запоминает на слух, и тем, кому надо потрогать.</span></li>
-        <li><svg aria-hidden="true"><use href="#bullet"/></svg><span><b>Перерывы с пользой.</b> Пальчиковая нейрогимнастика помогает переключиться и снова собраться.</span></li>
-      </ul>
+      <div class="topics">
+        <details open><summary>Учебники Cambridge</summary><p>Занимаемся по курсу Kid’s Box: истории, персонажи, песни и игры, чтобы на уроке был занят каждый.</p></details>
+        <details><summary>Аудирование и грамматика</summary><p>На каждом занятии слушаем английскую речь, учим новые слова и разбираем грамматику.</p></details>
+        <details><summary>Разговорная практика</summary><p>Готовые фразы и конструкции, которыми ребёнок начинает пользоваться сам.</p></details>
+        <details><summary>Чтение по Oxford Phonics</summary><p>Сначала звуки, потом слоги и слова. Так читать по-английски получается без зубрёжки.</p></details>
+        <details><summary>Слова через движение</summary><p>Метод TPR: жесты, команды, пантомима и игры. Подходит и тем, кто запоминает на слух, и тем, кому надо потрогать.</p></details>
+        <details><summary>Перерывы с пользой</summary><p>Пальчиковая нейрогимнастика помогает переключиться и снова собраться.</p></details>
+        <details><summary>Как родители узнают об успехах</summary><p>Преподаватель рассказывает, что прошли и как справляется ребёнок. На открытом уроке можно поучаствовать в занятии. За старание дети получают наклейки и потом тратят их в студии.</p></details>
+        <details><summary>Как получить сертификат</summary><p>В конце года ученики проходят итоговый тест. Для сертификата нужно посетить не менее 85% занятий и усвоить не менее 70% программы.</p></details>
+      </div>
     </div>
     <figure class="method__photo">
       <img src="img/class-blue.webp" alt="Кабинет InSight: белые парты, голубая стена, доска и стеллаж с учебниками" width="940" height="1257" loading="lazy">
@@ -108,16 +103,20 @@
 
 <section class="parents">
   <div class="wrap">
-    <h2>Что видят родители</h2>
-    <p class="sub sub--onblue">Вы знаете, чем ребёнок занимался и что у него получается. Не только в конце года.</p>
-    <ul class="boards">
-      <li><h3>Обратная связь</h3><p>Преподаватель регулярно пишет, что прошли и как справляется ребёнок.</p></li>
-      <li><h3>Открытые уроки</h3><p>Можно прийти, посмотреть на прогресс и побыть в роли ученика.</p></li>
-      <li><h3>Наклейки достижений</h3><p>Дети копят их весь год за старание и потом тратят в студии.</p></li>
-      <li><h3>Итоговый тест</h3><p>В конце года проверяем, что ступень действительно пройдена.</p></li>
-      <li><h3>Сертификат</h3><p>Выдаём при посещаемости от 85% и усвоении программы от 70%.</p></li>
-    </ul>
-    <p class="parents__more"><a class="btn btn--white" href="#kabinet">Посмотреть пример кабинета родителя</a></p>
+    <div>
+      <h2>Кабинет родителя</h2>
+      <p class="sub">Когда следующий урок, что задали и как идёт учёба? Посмотрите на примере Алины из второго класса.</p>
+      <a class="btn btn--white" href="#kabinet">Открыть демо-кабинет</a>
+    </div>
+    <div class="diary">
+      <div class="kid"><div class="kid__ava" aria-hidden="true">А</div><div><h3>Алина, 2 класс</h3><p>Kid’s Box 2</p></div></div>
+      <dl>
+        <div><dt>Следующий урок</dt><dd>Вт, 17:00</dd></div>
+        <div><dt>Посещаемость</dt><dd>92%</dd></div>
+        <div><dt>Наклейки</dt><dd>14 из 20</dd></div>
+      </dl>
+      <div class="stickers" aria-hidden="true"></div>
+    </div>
   </div>
 </section>
 
@@ -125,9 +124,9 @@
   <div class="wrap testband__in">
     <div>
       <h2>Тест уровня за три минуты</h2>
-      <p>Девять–десять вопросов для школьников, подростков и взрослых. В конце скажем, с какой ступени лучше начать.</p>
+      <p>Ответьте на 9–10 вопросов, чтобы подобрать подходящий курс.</p>
     </div>
-    <a class="btn btn--ink btn--big" href="#test">Начать тест</a>
+    <a class="btn btn--primary btn--big" href="#test">Начать тест</a>
   </div>
 </section>
 
@@ -137,12 +136,12 @@
     <p class="sub">Светлый класс на пятом этаже «Рамус Молла». Парты для небольших групп, доски во всю стену и уголок, где можно подождать ребёнка.</p>
   </div>
   <div class="gallery" id="gallery" tabindex="0" aria-label="Фотографии кабинета">
-    <figure><img src="img/class-logo.webp" alt="Класс с голубой и жёлтой стенами и логотипом InSight" width="940" height="1257" loading="lazy"></figure>
-    <figure><img src="img/mural.webp" alt="Стена с рисунком из четырёх деталей пазла" width="940" height="1257" loading="lazy"></figure>
-    <figure><img src="img/arrows.webp" alt="Указатели «Опыт, умение, навыки, знания» над стеллажом" width="940" height="1257" loading="lazy"></figure>
-    <figure><img src="img/class-blue.webp" alt="Парты у голубой стены с досками" width="940" height="1257" loading="lazy"></figure>
-    <figure><img src="img/lounge.webp" alt="Диван и кулер у стены с логотипами InSight" width="940" height="1257" loading="lazy"></figure>
-    <figure><img src="img/logo-wall.webp" alt="Логотип InSight на жёлтой стене, визитки на столе" width="940" height="1257" loading="lazy"></figure>
+    <figure><button type="button" aria-haspopup="dialog"><img src="img/class-logo.webp" alt="Класс с голубой и жёлтой стенами и логотипом InSight" width="940" height="1257" loading="lazy"></button></figure>
+    <figure><button type="button" aria-haspopup="dialog"><img src="img/mural.webp" alt="Стена с рисунком из четырёх деталей пазла" width="940" height="1257" loading="lazy"></button></figure>
+    <figure><button type="button" aria-haspopup="dialog"><img src="img/arrows.webp" alt="Указатели «Опыт, умение, навыки, знания» над стеллажом" width="940" height="1257" loading="lazy"></button></figure>
+    <figure><button type="button" aria-haspopup="dialog"><img src="img/class-blue.webp" alt="Парты у голубой стены с досками" width="940" height="1257" loading="lazy"></button></figure>
+    <figure><button type="button" aria-haspopup="dialog"><img src="img/lounge.webp" alt="Диван и кулер у стены с логотипами InSight" width="940" height="1257" loading="lazy"></button></figure>
+    <figure><button type="button" aria-haspopup="dialog"><img src="img/logo-wall.webp" alt="Логотип InSight на жёлтой стене, визитки на столе" width="940" height="1257" loading="lazy"></button></figure>
   </div>
   <div class="wrap gallery__nav">
     <button class="rbtn" type="button" id="galPrev" aria-label="Предыдущее фото">←</button>
@@ -181,7 +180,7 @@
 <section class="school" id="obuchenie">
   <div class="wrap school__in">
     <div>
-      <h2>С нами сложное станет простым</h2>
+      <h2>Школьные предметы</h2>
       <p class="school__lead">В соседнем кабинете B25 — второе направление InSight: школьные предметы для 1–11 классов и подготовка к экзаменам.</p>
       <ul class="tags">
         <li>Математика</li>
@@ -196,7 +195,7 @@
     <div class="school__call">
       <p>Записаться и узнать расписание</p>
       <a class="school__phone" href="tel:+79172573606">8 917 257-36-06</a>
-      <a class="btn btn--yellow" href="#zapis" data-dir="school">Оставить заявку</a>
+      <a class="btn btn--primary" href="#zapis" data-dir="school">Оставить заявку</a>
       <a class="school__vk" href="https://vk.com/club212851030" rel="noopener">Группа во ВКонтакте</a>
     </div>
   </div>
@@ -236,7 +235,8 @@
         <label class="agree"><input type="checkbox" id="f-agree"><span>Согласен на обработку персональных данных для связи по заявке</span></label>
         <p class="err" id="e-agree" hidden>Без согласия мы не сможем принять заявку</p>
 
-        <button class="btn btn--pink btn--big" type="submit">Собрать заявку</button>
+        <button class="btn btn--primary btn--big" type="submit">Подготовить заявку</button>
+        <p class="form-hint">Проверьте текст на следующем шаге. Заявка не отправится автоматически.</p>
       </form>
 
       <div class="sent" id="sent" hidden tabindex="-1">
@@ -244,7 +244,7 @@
         <p id="sent-lead"></p>
         <pre id="sent-text"></pre>
         <div class="sent__btns">
-          <a class="btn btn--pink btn--big" id="sent-wa" href="#" rel="noopener">Отправить в WhatsApp</a>
+          <a class="btn btn--primary btn--big" id="sent-wa" href="#" rel="noopener">Отправить в WhatsApp</a>
           <button class="btn btn--line" type="button" id="sent-copy">Скопировать текст</button>
           <button class="linkbtn" type="button" id="sent-back">Изменить заявку</button>
         </div>
@@ -276,48 +276,70 @@
   </div>
 </footer>
 
-<div class="dock" aria-label="Быстрые действия">
-  <a class="btn btn--pink" href="#zapis">Записаться</a>
-  <a class="btn btn--line" href="tel:+79196313126">Позвонить</a>
-</div>
-
 </div>
 
 <!-- ========== ТЕСТ УРОВНЯ ========== -->
+<dialog id="viewer" aria-label="Фотографии студии">
+  <button class="rbtn" id="viewer-close" aria-label="Закрыть фото">✕</button>
+  <img id="photo" alt="">
+  <div class="viewer__actions">
+    <button class="rbtn" id="previous" aria-label="Предыдущее фото">←</button>
+    <span id="counter" aria-live="polite"></span>
+    <button class="rbtn" id="following" aria-label="Следующее фото">→</button>
+  </div>
+</dialog>
+
 <dialog class="quiz" id="quiz" aria-labelledby="quiz-title">
   <div class="quiz__bar">
+    <button id="back" class="linkbtn" hidden>← Назад</button>
     <span id="quiz-title">Тест уровня английского</span>
     <button class="rbtn rbtn--sm" type="button" id="quiz-close" aria-label="Закрыть тест">✕</button>
   </div>
-  <div class="quiz__body" id="quiz-body"></div>
+  <div class="quiz__body" id="quiz-body" aria-live="polite"></div>
 </dialog>
 
 <!-- ========== КАБИНЕТ РОДИТЕЛЯ (пример) ========== -->
 <div id="cab" class="cab" hidden>
   <header class="cab__top">
     <a class="linkbtn" href="#top">← На сайт</a>
-    <span class="cab__flag">Пример. Имя, расписание и цифры вымышленные</span>
+    <span class="cab__flag">Демо · Данные вымышлены</span>
   </header>
   <div class="cab__wrap">
     <h1>Кабинет родителя</h1>
-    <p class="cab__lead">Так может выглядеть страница для родителей учеников InSight: всё, о чём сейчас приходится спрашивать в переписке.</p>
-
-    <section class="ccard ccard--kid">
+    <div class="kid">
       <div class="kid__ava" aria-hidden="true">А</div>
-      <div>
-        <h2>Алина, 2 класс</h2>
-        <p>Ступень 2, курс Kid’s Box 2</p>
-      </div>
-      <dl class="kid__next">
-        <dt>Ближайшее занятие</dt>
-        <dd>вторник, 17:00, кабинет B27</dd>
-      </dl>
+      <div><h2>Алина, 2 класс</h2><p>Ступень 2 · Kid’s Box 2</p></div>
+    </div>
+    <div class="switch" role="group" aria-label="Разделы кабинета">
+      <button aria-pressed="true" aria-controls="lessons">Занятия</button>
+      <button aria-pressed="false" aria-controls="progress">Успехи</button>
+    </div>
+    <div id="lessons">
+      <section class="next">
+        <h2><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>Ближайшее занятие</h2>
+        <strong>Вторник, 17:00</strong>
+        <p>ТЦ «Рамус Молл» · 5 этаж · B27</p>
+      </section>
+      <section class="ccard">
+        <h2><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Домашнее задание</h2>
+        <p id="done" aria-live="polite"></p>
+        <label class="task"><input type="checkbox">Activity Book, стр. 34, упражнения 1 и 2</label>
+        <label class="task"><input type="checkbox">Послушать запись песни из урока</label>
+      </section>
+      <section class="ccard ccard--note">
+      <h2>От преподавателя</h2>
+      <p>«На этой неделе читали рассказ про зоопарк и учились спрашивать: “Has it got…?” Алина отвечает первой, а вот в письме путает b и d. Дома достаточно пяти минут с прописью из тетради.»</p>
+      <p class="ccard__hint">Преподаватель, 16 декабря</p>
     </section>
-
+      <section class="ccard"><h2>Абонемент</h2><p>Оплачен до 31 декабря. Напомним за три дня до конца.</p></section>
+    </div>
+    <div id="progress" hidden>
     <section class="ccard">
       <h2>Наклейки достижений</h2>
-      <p class="ccard__sub"><b id="st-count">14</b> из 20 собрано. Ещё шесть, и картинка сложится.</p>
-      <svg class="board" id="board" viewBox="0 0 520 420" role="img" aria-label="Пазл из 20 деталей, 14 собрано"></svg>
+      <p class="ccard__sub"><b id="st-count">14</b> из 20 собрано. Осталось 6 наклеек.</p>
+      <svg class="board" id="board" viewBox="0 0 520 420" role="img" aria-label="Пазл из 20 деталей, 14 собрано">
+        <defs><pattern id="reward" width="520" height="420" patternUnits="userSpaceOnUse"><image href="img/hello.webp" width="520" height="420" preserveAspectRatio="xMidYMin slice"/></pattern></defs>
+      </svg>
       <p class="ccard__hint">Последняя наклейка: «Прочитала рассказ без подсказок», 15 декабря</p>
     </section>
 
@@ -336,27 +358,11 @@
       </div>
     </section>
 
-    <section class="ccard ccard--note">
-      <h2>От преподавателя</h2>
-      <p>«На этой неделе читали рассказ про зоопарк и учились спрашивать: “Has it got…?” Алина отвечает первой, а вот в письме путает b и d. Дома достаточно пяти минут с прописью из тетради.»</p>
-      <p class="ccard__hint">Преподаватель, 16 декабря</p>
-    </section>
-
-    <section class="ccard ccard--row">
-      <div>
-        <h2>Домашнее задание</h2>
-        <p>Activity Book, страница 34, упражнения 1 и 2. Песня из урока — в записи.</p>
-      </div>
-      <div>
-        <h2>Абонемент</h2>
-        <p>Оплачен до 31 декабря. Напомним за три дня до конца.</p>
-      </div>
-    </section>
-
-    <p class="cab__end"><a class="btn btn--pink btn--big" href="#top">Вернуться на сайт</a></p>
+    </div>
+    <p class="cab__end"><a class="btn btn--line" href="#top">Вернуться на сайт</a></p>
   </div>
 </div>
 
-<script src="js/app.js"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>

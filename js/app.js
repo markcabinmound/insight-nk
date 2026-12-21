@@ -80,8 +80,12 @@
     var nums = el('div', 'stepcard__nums');
     nums.appendChild(num(s.price, 'за занятие'));
     if (s.mins) nums.appendChild(num(s.mins, 'длится урок'));
+    var books = el('img', 'books');
+    books.src = 'img/books.webp';
+    books.alt = '';
+    side.appendChild(books);
     side.appendChild(nums);
-    var btn = el('a', 'btn btn--pink', 'Записаться на эту ступень');
+    var btn = el('a', 'btn btn--primary', 'Записаться на эту ступень');
     btn.href = '#zapis';
     btn.addEventListener('click', function () { setDir('eng'); $('f-who').value = s.form; });
     side.appendChild(btn);
@@ -99,6 +103,8 @@
     if (list.indexOf(keep) > -1) sel.value = keep;
   }
   function setDir(dir) {
+    $('sent').hidden = true;
+    $('form').hidden = false;
     $('f-dir-eng').checked = dir !== 'school';
     $('f-dir-school').checked = dir === 'school';
     fillWho();
@@ -229,9 +235,11 @@
   function drawQuiz() {
     var q = state.quiz, body = $('quiz-body');
     body.innerHTML = '';
+    $('back').hidden = !!(!q.track || q.i >= TRACKS[q.track].q.length);
+    $('quiz-title').textContent = q.track ? TRACKS[q.track].label : 'Тест уровня английского';
     if (!q.track) {
       body.appendChild(el('h2', '', 'Кто проходит тест?'));
-      body.appendChild(el('p', 'quiz__lead', 'Вопросы идут от простых к сложным. Если ответ неизвестен, выбирайте любой: угадывать не страшно.'));
+      body.appendChild(el('p', 'quiz__lead', 'Выберите группу. Начнём с простых вопросов и постепенно перейдём к сложным.'));
       var opts = el('div', 'quiz__opts');
       Object.keys(TRACKS).forEach(function (k) {
         var b = el('button'); b.type = 'button';
@@ -254,14 +262,17 @@
     var h = el('p', 'quiz__q', item[0]); h.lang = /[а-я]/i.test(item[0]) ? 'ru' : 'en';
     body.appendChild(h);
     if (item[0].indexOf('___') > -1) body.appendChild(el('p', 'quiz__hint', 'Выберите слово вместо пропуска'));
-    var o = el('div', 'quiz__opts');
+    var o = el('div', 'quiz__opts answers');
     item[1].forEach(function (text, k) {
       var b = el('button', '', text); b.type = 'button'; b.lang = 'en';
+      b.setAttribute('aria-pressed', String(q.ans[q.i] === k));
       b.addEventListener('click', function () { q.ans[q.i] = k; q.i++; drawQuiz(); });
       o.appendChild(b);
     });
     body.appendChild(o);
-    var first = o.querySelector('button'); if (first) first.focus();
+    body.scrollTop = 0;
+    h.tabIndex = -1;
+    h.focus({preventScroll:true});
   }
   function noteP(t) { var p = el('p', 'quiz__note', t); p.style.marginTop = '18px'; return p; }
   function drawResult(T) {
@@ -277,7 +288,7 @@
     box.appendChild(badge);
     box.appendChild(el('p', '', v.text));
     var foot = el('div', 'quiz__foot');
-    var go = el('a', 'btn btn--pink btn--big', 'Записаться с этим результатом');
+    var go = el('a', 'btn btn--primary btn--big', 'Записаться с этим результатом');
     go.href = '#zapis';
     go.addEventListener('click', function () {
       setDir('eng');
@@ -309,7 +320,6 @@
   }
   function drawBoard() {
     var svg = $('board'), NS = 'http://www.w3.org/2000/svg', cols = 5, rows = 4, S = 100, got = 14;
-    var colors = ['#2A9DE0', '#E3127E', '#6A2C91', '#FFD22E'];
     var H = function (r, c) { return (r + c) % 2 ? 1 : -1; }, V = function (r, c) { return (r + c) % 2 ? -1 : 1; };
     var on = [], off = [];
     for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
@@ -317,7 +327,7 @@
       var p = document.createElementNS(NS, 'path');
       p.setAttribute('d', piecePath(10 + c * S, 10 + r * S, S, S, e, 15));
       var idx = r * cols + c;
-      if (idx < got) { p.setAttribute('fill', colors[(r + c * 3) % 4]); on.push(p); }
+      if (idx < got) { p.setAttribute('fill', 'url(#reward)'); on.push(p); }
       else { p.setAttribute('class', 'off'); off.push(p); }
     }
     off.concat(on).forEach(function (p) { svg.appendChild(p); });
@@ -326,6 +336,7 @@
   // ---------- Переходы ----------
   function route() {
     var h = location.hash.slice(1);
+    if (h !== 'test' && $('quiz').open) closeQuiz();
     var cab = h === 'kabinet';
     var was = !$('cab').hidden;
     $('cab').hidden = !cab;
@@ -336,6 +347,32 @@
   }
 
   function start(saved) {
+    var toggle = $('toggle');
+    function showMenu(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      $('menu').classList.toggle('expanded', open);
+    }
+    toggle.addEventListener('click', function () {
+      showMenu(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('click', function (e) {
+      if (!toggle.contains(e.target)) showMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        showMenu(false);
+        toggle.focus();
+      }
+    });
+    var sections = document.querySelectorAll('.switch button');
+    sections.forEach(function (button) {
+      button.addEventListener('click', function () {
+        sections.forEach(function (item) {
+          item.setAttribute('aria-pressed', String(item === button));
+          $(item.getAttribute('aria-controls')).hidden = item !== button;
+        });
+      });
+    });
     renderStair();
     fillWho();
     drawBoard();
@@ -364,12 +401,45 @@
     document.querySelectorAll('a[data-dir="school"]').forEach(function (a) {
       a.addEventListener('click', function () { setDir('school'); });
     });
+    $('back').addEventListener('click', function () {
+      var q = state.quiz;
+      if (q.i > 0) q.i--;
+      else state.quiz = { track: null, i: 0, ans: [] };
+      drawQuiz();
+    });
+    function updateTasks() {
+      var count = document.querySelectorAll('.task input:checked').length;
+      $('done').textContent = count === 2 ? 'Оба задания выполнены' : 'Выполнено ' + count + ' из 2';
+    }
+    $('lessons').addEventListener('change', updateTasks);
+    updateTasks();
     $('quiz-close').addEventListener('click', closeQuiz);
     $('quiz').addEventListener('close', closeQuiz);
     $('quiz').addEventListener('click', function (e) { if (e.target === $('quiz')) closeQuiz(); });
 
     var gal = $('gallery');
-    function galMove(dir) { var f = gal.querySelector('figure'); gal.scrollBy({ left: dir * (f.offsetWidth + 14), behavior: 'smooth' }); }
+    var viewer = $('viewer'), photos = gal.querySelectorAll('img'), current = 0;
+    function showPhoto(index) {
+      current = (index + photos.length) % photos.length;
+      $('photo').src = photos[current].src;
+      $('photo').alt = photos[current].alt;
+      $('counter').textContent = (current + 1) + ' из ' + photos.length;
+    }
+    photos.forEach(function (photo, index) {
+      photo.parentElement.addEventListener('click', function () {
+        showPhoto(index);
+        viewer.showModal();
+      });
+    });
+    $('previous').onclick = function () { showPhoto(current - 1); };
+    $('following').onclick = function () { showPhoto(current + 1); };
+    $('viewer-close').onclick = function () { viewer.close(); };
+    viewer.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') showPhoto(current - 1);
+      if (e.key === 'ArrowRight') showPhoto(current + 1);
+    });
+    viewer.onclick = function (e) { if (e.target === viewer) viewer.close(); };
+    function galMove(dir) { var f = gal.querySelector('figure'); gal.scrollBy({ left: dir * (f.offsetWidth + 14), behavior: 'auto' }); }
     $('galPrev').addEventListener('click', function () { galMove(-1); });
     $('galNext').addEventListener('click', function () { galMove(1); });
     gal.addEventListener('keydown', function (e) {
